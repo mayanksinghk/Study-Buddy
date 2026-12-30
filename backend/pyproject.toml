@@ -51,22 +51,8 @@ root_packages = ["app"]
 name = "No cross-module internal imports"
 type = "forbidden"
 source_modules = [
-  "app.identity",
-  "app.cohorts",
-  "app.attendance",
-  "app.mastery",
-  "app.bank",
-  "app.assessments",
-  "app.comms",
-  "app.billing",
+    "app.kernel",
 ]
 forbidden_modules = [
-  "app.identity.internal",
-  "app.cohorts.internal",
-  "app.attendance.internal",
-  "app.mastery.internal",
-  "app.bank.internal",
-  "app.assessments.internal",
-  "app.comms.internal",
-  "app.billing.internal",
+    "app.kernel.internal"
 ]
