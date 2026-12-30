@@ -20,7 +20,7 @@ jobs:
       - run: uv sync --frozen --dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy app
+      - run: uv run mypy -p app
       - run: uv run lint-imports
       - name: Verify migrations on fresh SQLite DB
         env:
@@ -29,7 +29,8 @@ jobs:
           rm -f ./ci_check.db
           uv run alembic upgrade head
           uv run pytest -q
-security:
+
+  security:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
