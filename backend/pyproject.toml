@@ -1,0 +1,61 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mayank Singh Kushwaha", email = "mayanksinghk8@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.170.5",
+    "fsrs>=6.3.5",
+    "greenlet>=3.5.6",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "sqlmodel>=0.0.61",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+backend = "backend:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.importlinter]
+root_packages = ["app"]
+
+[[tool.importlinter.contracts]]
+name = "No cross-module internal imports"
+type = "forbidden"
+source_modules = [
+  "app.identity",
+  "app.cohorts",
+  "app.attendance",
+  "app.mastery",
+  "app.bank",
+  "app.assessments",
+  "app.comms",
+  "app.billing",
+]
+forbidden_modules = [
+  "app.identity.internal",
+  "app.cohorts.internal",
+  "app.attendance.internal",
+  "app.mastery.internal",
+  "app.bank.internal",
+  "app.assessments.internal",
+  "app.comms.internal",
+  "app.billing.internal",
+]
