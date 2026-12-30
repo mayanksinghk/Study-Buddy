@@ -1,13 +1,13 @@
 from logging.config import fileConfig
 
-from alembic import context
-from sqlalchemy.ext.asyncio import async_engine_from_config
 from sqlalchemy import pool
+from sqlalchemy.ext.asyncio import async_engine_from_config
 
+import app.kernel.idempotency
+import app.kernel.outbox  # noqa: F401
+from alembic import context
 from app.config import get_settings
 from app.kernel.db import Base
-import app.kernel.idempotency  # noqa: F401
-import app.kernel.outbox       # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
@@ -56,4 +56,5 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     import asyncio
+
     asyncio.run(run_migrations_online())

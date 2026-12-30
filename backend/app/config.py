@@ -1,5 +1,6 @@
-from functools import lru_cache
 from enum import StrEnum
+from functools import lru_cache
+from typing import Self
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -35,7 +36,7 @@ class Settings(BaseSettings):
     outbox_batch_size: int = Field(default=50, ge=1, le=500)
 
     @model_validator(mode="after")
-    def validate_hosted_security(self) -> "Settings":
+    def validate_hosted_security(self) -> Self:
         if (
             self.deployment_mode == DeploymentMode.HOSTED
             and self.jwt_secret.get_secret_value() == "dev-only-change-me"
